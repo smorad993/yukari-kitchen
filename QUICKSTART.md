@@ -63,3 +63,16 @@ To view the running server from another laptop, iPad, or phone connected to the 
 - **`/`** or **`⌘K` / `Ctrl+K`** — Focus the instant recipe & ingredient search bar
 - **`Esc`** — Clear active search or exit fullscreen **Cook Mode**
 - **`←` / `→` Arrow Keys** — Navigate backward and forward between steps while in **Cook Mode**
+
+---
+
+## 5. Automatically Import More Recipes from Yukari's YouTube (`3,500+` Videos)
+The repository includes `import_youtube_recipes.py` (zero `pip` installs needed — uses Python standard library) to import any video or search batch from `@yukariskitchen3689`, download its HD thumbnail into `images/`, translate it into **English + فارسی + 日本語** with visual cooking process steps via Gemini AI, and append it straight into `recipes.js`:
+
+```bash
+# Import a specific Yukari YouTube video URL:
+GEMINI_API_KEY="your_gemini_key" python3 import_youtube_recipes.py --url "https://www.youtube.com/watch?v=VIDEO_ID"
+
+# Search @yukariskitchen3689 by keyword and bulk-import the top 5 matching recipes:
+GEMINI_API_KEY="your_gemini_key" python3 import_youtube_recipes.py --search "エビチリ" --limit 5
+```

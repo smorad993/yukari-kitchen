@@ -21,11 +21,13 @@
     chevronRight: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="m9 18 6-6-6-6"/></svg>`,
     search: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" width="24" height="24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>`,
     maximize: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" x2="14" y1="3" y2="10"/><line x1="3" x2="10" y1="21" y2="14"/></svg>`,
-    close: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>`
+    close: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>`,
+    soup: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21a9 9 0 0 0 9-9H3a9 9 0 0 0 9 9Z"/><path d="M7 21h10"/><path d="M19.5 12 22 6"/><path d="M16.25 3c.27.1.8.53.75 1.36-.06.83-.93 1.2-1 2.02-.05.78.34 1.24.73 1.62"/><path d="M11.25 3c.27.1.8.53.74 1.36-.05.83-.93 1.2-.98 2.02-.06.78.33 1.24.72 1.62"/><path d="M6.25 3c.27.1.8.53.75 1.36-.06.83-.93 1.2-1 2.02-.05.78.34 1.24.74 1.62"/></svg>`
   };
 
   const CATEGORIES = [
     { id: "all", icon: "grid", en: "All Recipes", fa: "همه دستورها", jp: "すべて" },
+    { id: "soups", icon: "soup", en: "Soups & Noodles", fa: "سوپ و نودل", jp: "スープ・麺" },
     { id: "chicken", icon: "drumstick", en: "Chicken & Meat", fa: "مرغ و گوشت", jp: "肉料理" },
     { id: "egg-tofu", icon: "egg", en: "Eggs & Tofu", fa: "تخم‌مرغ و توفو", jp: "卵・豆腐" },
     { id: "rice", icon: "bowl", en: "Rice & Bowls", fa: "برنج و کاسه‌ای", jp: "ご飯・丼" },
@@ -375,6 +377,7 @@
 
         const heatClean = pickSlashPart(step.heat, langMode === "both" ? "en" : langMode);
 
+        const stepPad = String(idx + 1).padStart(2, "0");
         return `
           <button
             type="button"
@@ -384,7 +387,7 @@
           >
             <div>
               <div class="node-top">
-                <span class="node-index-pill">0${idx + 1}</span>
+                <span class="node-index-pill">${stepPad}</span>
                 <span class="node-time">${escapeHtml(step.time)}</span>
               </div>
               <div class="node-title-primary" dir="${dirAttr}">${escapeHtml(titlePrimary)}</div>
@@ -502,7 +505,7 @@
           <div class="instruction-card ${isSelected ? "active-stage" : ""} ${isDone ? "step-done" : ""}" data-step-index="${idx}">
             <div class="inst-top">
               <div class="inst-num-title">
-                <span class="inst-num-badge">${isDone ? ICONS.check : `0${idx + 1}`}</span>
+                <span class="inst-num-badge">${isDone ? ICONS.check : String(idx + 1).padStart(2, "0")}</span>
                 <h4 class="inst-heading" ${langMode === "fa" ? 'dir="rtl"' : ""}>${escapeHtml(stepTitle)}</h4>
               </div>
               <div class="inst-meta-pills">
