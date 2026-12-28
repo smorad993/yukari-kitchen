@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Editorial trilingual Japanese home-cooking explorer and interactive visual cooking guide inspired by Yukari's Kitchen (English, Persian/Farsi, and Japanese)." />
+  <title>Yukari's Kitchen — Editorial Recipe Explorer &amp; Visual Cooking Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Noto+Sans+JP:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="lang-both">
+  <!-- Sticky Glassmorphic Navigation & Unified Command Search -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand" id="brandResetLink" aria-label="Yukari's Kitchen Home">
+        <div class="brand-emblem" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"/>
+            <line x1="6" y1="17" x2="18" y2="17"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>
+            Yukari's Kitchen
+            <span class="brand-fa" dir="rtl">آشپزخانه یوکاری</span>
+          </h1>
+          <p class="brand-sub">
+            <span>Visual Cooking Guide</span>
+            <span aria-hidden="true">•</span>
+            <span onclick="event.stopPropagation()">
+              <a href="https://www.youtube.com/@yukariskitchen3689" target="_blank" rel="noopener noreferrer">@yukariskitchen3689</a>
+            </span>
+          </p>
+        </div>
+      </a>
+
+      <!-- Unified Command Search -->
+      <div class="command-search" role="search">
+        <span class="search-lead-icon" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/>
+            <path d="m21 21-4.3-4.3"/>
+          </svg>
+        </span>
+        <label for="searchInput" class="sr-only">Search recipes or ingredients</label>
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Search dishes or ingredients (karaage, tofu, مرغ, تیرامیسو)..."
+          autocomplete="off"
+        />
+        <kbd class="kbd-hint" id="kbdHint" aria-hidden="true">/</kbd>
+        <button id="clearSearchBtn" class="clear-btn hidden" type="button" title="Clear search" aria-label="Clear search">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+          </svg>
+        </button>
+        <a
+          id="youtubeChannelSearchBtn"
+          class="yt-inline-btn"
+          href="https://www.youtube.com/@yukariskitchen3689/search?query="
+          target="_blank"
+          rel="noopener noreferrer"
+          title="Search directly on Yukari's Kitchen YouTube channel"
+        >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <polygon points="6 3 20 12 6 21 6 3"/>
+          </svg>
+          <span class="yt-inline-label" id="ytInlineLabel">YouTube</span>
+        </a>
+      </div>
+
+      <!-- Segmented Language Switcher -->
+      <div class="lang-switcher" role="group" aria-label="Display language">
+        <button class="lang-btn active" type="button" data-lang="both">EN + فارسی</button>
+        <button class="lang-btn" type="button" data-lang="en">English</button>
+        <button class="lang-btn" type="button" data-lang="fa">فارسی</button>
+        <button class="lang-btn" type="button" data-lang="jp">日本語</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Horizontal Scrollable Category Rail -->
+  <nav class="category-rail-bar" aria-label="Recipe categories">
+    <div class="container category-rail-inner">
+      <div class="category-pills" id="categoryPills"></div>
+      <div class="results-summary" id="resultsCount" aria-live="polite"></div>
+    </div>
+  </nav>
+
+  <!-- Main Workspace -->
+  <main class="container main-layout">
+    <!-- Full Empty-Search Takeover (Hidden when matches exist) -->
+    <section id="emptySearchState" class="empty-search-takeover hidden" aria-live="polite"></section>
+
+    <!-- Split Workspace: Recipe Selector Rail + Editorial Recipe Detail -->
+    <div class="content-grid" id="workspaceGrid">
+      <aside class="recipe-list-panel" aria-label="Recipe collection">
+        <div id="recipeList" class="recipe-list"></div>
+      </aside>
+
+      <article class="recipe-detail-panel" id="recipeDetail" aria-live="polite">
+        <!-- Populated dynamically by app.js -->
+      </article>
+    </div>
+  </main>
+
+  <!-- Distraction-Free Fullscreen Cook Mode Modal -->
+  <div id="cookModeModal" class="cook-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="cookModalTitle"></div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>
+        Culinary Guide inspired by
+        <a href="https://www.youtube.com/@yukariskitchen3689" target="_blank" rel="noopener noreferrer">
+          Yukari's Kitchen (料理研究家ゆかりのおうちで簡単レシピ)
+        </a>
+      </p>
+      <p class="fa-inline" dir="rtl">راهنمای تعاملی دستور پخت و نمودار مراحل آشپزی</p>
+    </div>
+  </footer>
+
+  <script src="recipes.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

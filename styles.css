@@ -1,0 +1,1603 @@
+:root {
+  /* Strict 5-Color Editorial Culinary System (HSL Semantic Tokens) */
+  --bg: hsl(36, 33%, 97%);             /* Warm Alabaster / Rice Paper */
+  --surface: hsl(0, 0%, 100%);         /* Elevated Pure Cream-White */
+  --surface-muted: hsl(33, 24%, 93%);  /* Soft Stone Tonal Surface */
+  --surface-hover: hsl(33, 26%, 90%);
+  --border: hsl(30, 16%, 88%);         /* Hairline Warm Border */
+  --border-strong: hsl(28, 15%, 78%);
+
+  /* Ink Hierarchy (AAA Contrast) */
+  --ink: hsl(24, 16%, 10%);            /* Deep Charcoal Espresso */
+  --ink-secondary: hsl(25, 10%, 34%);  /* Editorial Body Slate */
+  --ink-muted: hsl(25, 8%, 46%);       /* Muted Metadata */
+
+  /* Primary Brand Accent: Torii Culinary Vermilion */
+  --primary: hsl(6, 71%, 48%);
+  --primary-hover: hsl(6, 74%, 41%);
+  --primary-tint: hsl(6, 78%, 96%);
+  --primary-border: hsl(6, 58%, 84%);
+
+  /* Subtle Functional Culinary Accents (Tinted Surfaces Only) */
+  --stage-prep: hsl(208, 46%, 38%);
+  --stage-prep-tint: hsl(208, 52%, 95%);
+  --stage-mix: hsl(35, 76%, 40%);
+  --stage-mix-tint: hsl(38, 80%, 94%);
+  --stage-cook: hsl(6, 71%, 48%);
+  --stage-cook-tint: hsl(6, 78%, 96%);
+  --stage-finish: hsl(150, 38%, 33%);
+  --stage-finish-tint: hsl(148, 42%, 94%);
+
+  /* Diffused Multi-Layer Elevation Shadows */
+  --shadow-xs: 0 1px 2px rgba(24, 21, 18, 0.04);
+  --shadow-sm: 0 2px 8px -2px rgba(24, 21, 18, 0.05), 0 4px 12px -4px rgba(24, 21, 18, 0.04);
+  --shadow-md: 0 4px 14px -3px rgba(24, 21, 18, 0.06), 0 14px 28px -8px rgba(24, 21, 18, 0.07);
+  --shadow-lg: 0 12px 32px -8px rgba(24, 21, 18, 0.12), 0 4px 12px -2px rgba(24, 21, 18, 0.05);
+
+  /* Radii & Motion */
+  --radius-xl: 22px;
+  --radius-lg: 16px;
+  --radius-md: 12px;
+  --radius-sm: 9px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background-color: var(--bg);
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-size: 15.5px;
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Script-Specific Typography */
+.font-editorial {
+  font-family: 'Fraunces', 'Playfair Display', Georgia, serif;
+  letter-spacing: -0.02em;
+}
+
+.fa,
+.fa-inline,
+[dir="rtl"] {
+  font-family: 'Vazirmatn', 'Tahoma', sans-serif;
+  direction: rtl;
+}
+
+.fa {
+  text-align: right;
+  display: block;
+  line-height: 1.85;
+}
+
+.jp,
+.jp-inline {
+  font-family: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', sans-serif;
+  line-height: 1.65;
+}
+
+/* Focus Accessibility */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Container */
+.container {
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 0 24px;
+  width: 100%;
+}
+
+/* ==========================================================================
+   1. STICKY GLASSMORPHIC TOP NAVIGATION & COMMAND SEARCH
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: hsla(36, 33%, 97%, 0.86);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  display: grid;
+  grid-template-columns: auto minmax(280px, 560px) auto;
+  align-items: center;
+  gap: 20px;
+  min-height: 72px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  text-decoration: none;
+  color: inherit;
+}
+
+.brand-emblem {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--primary);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 4px 12px hsla(6, 71%, 48%, 0.24);
+  flex-shrink: 0;
+}
+
+.brand-emblem svg {
+  width: 22px;
+  height: 22px;
+}
+
+.brand-text h1 {
+  font-family: 'Fraunces', 'Playfair Display', Georgia, serif;
+  font-size: 1.28rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+}
+
+.brand-fa {
+  font-family: 'Vazirmatn', sans-serif;
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--primary);
+  letter-spacing: 0;
+}
+
+.brand-sub {
+  font-size: 0.77rem;
+  color: var(--ink-muted);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 2px;
+}
+
+.brand-sub a {
+  color: var(--ink-secondary);
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.brand-sub a:hover {
+  color: var(--primary);
+}
+
+/* Command-Palette Style Search Bar */
+.command-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  padding: 5px 6px 5px 16px;
+  box-shadow: var(--shadow-xs);
+  transition: border-color 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
+}
+
+.command-search:focus-within {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px hsla(6, 71%, 48%, 0.12);
+}
+
+.search-lead-icon {
+  color: var(--ink-muted);
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+#searchInput {
+  flex: 1;
+  border: none;
+  background: transparent;
+  font-size: 0.92rem;
+  color: var(--ink);
+  outline: none;
+  min-width: 0;
+  font-family: 'Plus Jakarta Sans', 'Vazirmatn', 'Noto Sans JP', sans-serif;
+}
+
+#searchInput::placeholder {
+  color: var(--ink-muted);
+}
+
+.kbd-hint {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  background: var(--surface-muted);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 2px 7px;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.clear-btn {
+  border: none;
+  background: var(--surface-muted);
+  color: var(--ink-secondary);
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: inline-grid;
+  place-items: center;
+  transition: background 0.15s ease, color 0.15s ease;
+  flex-shrink: 0;
+}
+
+.clear-btn:hover {
+  background: var(--surface-hover);
+  color: var(--ink);
+}
+
+.yt-inline-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--surface-muted);
+  color: var(--ink);
+  text-decoration: none;
+  padding: 7px 13px;
+  border-radius: 999px;
+  font-size: 0.79rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: all 0.18s var(--ease-out);
+  flex-shrink: 0;
+}
+
+.yt-inline-btn svg {
+  color: var(--primary);
+}
+
+.yt-inline-btn:hover {
+  background: var(--primary);
+  color: #fff;
+}
+
+.yt-inline-btn:hover svg {
+  color: #fff;
+}
+
+/* Segmented Language Pill Switcher */
+.lang-switcher {
+  display: inline-flex;
+  align-items: center;
+  background: var(--surface-muted);
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+}
+
+.lang-btn {
+  border: none;
+  background: transparent;
+  padding: 6px 13px;
+  min-height: 34px;
+  border-radius: 999px;
+  font-size: 0.81rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  transition: all 0.18s var(--ease-out);
+  font-family: 'Plus Jakarta Sans', 'Vazirmatn', 'Noto Sans JP', sans-serif;
+  white-space: nowrap;
+}
+
+.lang-btn:hover {
+  color: var(--ink);
+}
+
+.lang-btn.active {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-xs);
+}
+
+/* ==========================================================================
+   2. AIRBNB-STYLE HORIZONTAL CATEGORY RAIL
+   ========================================================================== */
+.category-rail-bar {
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.category-rail-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+.category-pills {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+}
+
+.category-pills::-webkit-scrollbar {
+  display: none;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink-secondary);
+  padding: 8px 15px;
+  min-height: 40px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.18s var(--ease-out);
+  font-family: 'Plus Jakarta Sans', 'Vazirmatn', 'Noto Sans JP', sans-serif;
+}
+
+.pill svg {
+  width: 16px;
+  height: 16px;
+  opacity: 0.78;
+  flex-shrink: 0;
+}
+
+.pill-count {
+  font-size: 0.73rem;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--surface-muted);
+  color: var(--ink-muted);
+}
+
+.pill:hover {
+  border-color: var(--ink-secondary);
+  color: var(--ink);
+}
+
+.pill.active {
+  background: var(--ink);
+  color: var(--surface);
+  border-color: var(--ink);
+}
+
+.pill.active svg {
+  opacity: 1;
+}
+
+.pill.active .pill-count {
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+}
+
+.results-summary {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   3. MAIN WORKSPACE LAYOUT & UNIFIED EMPTY SEARCH TAKEOVER
+   ========================================================================== */
+.main-layout {
+  flex: 1;
+  padding-top: 26px;
+  padding-bottom: 56px;
+}
+
+.content-grid {
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+/* Full Empty-Search Takeover (Fixes Orphaned Sidebar Bug) */
+.empty-search-takeover {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 56px 28px;
+  text-align: center;
+  max-width: 640px;
+  margin: 20px auto;
+  box-shadow: var(--shadow-sm);
+}
+
+.empty-icon-circle {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--primary-tint);
+  color: var(--primary);
+  display: grid;
+  place-items: center;
+  margin: 0 auto 18px;
+}
+
+.empty-search-takeover h2 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.5rem;
+  margin-bottom: 8px;
+}
+
+.empty-search-takeover p {
+  color: var(--ink-secondary);
+  font-size: 0.95rem;
+  max-width: 460px;
+  margin: 0 auto 6px;
+}
+
+.empty-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 24px;
+  flex-wrap: wrap;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  text-decoration: none;
+  padding: 11px 20px;
+  min-height: 44px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.88rem;
+  cursor: pointer;
+  box-shadow: 0 4px 14px hsla(6, 71%, 48%, 0.24);
+  transition: all 0.18s var(--ease-out);
+}
+
+.btn-primary:hover {
+  background: var(--primary-hover);
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface-muted);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  text-decoration: none;
+  padding: 11px 18px;
+  min-height: 44px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: all 0.18s var(--ease-out);
+}
+
+.btn-secondary:hover {
+  background: var(--surface-hover);
+}
+
+/* ==========================================================================
+   4. LEFT RAIL: EDITORIAL RECIPE SELECTOR CARDS WITH THUMBNAILS
+   ========================================================================== */
+.recipe-list-panel {
+  position: sticky;
+  top: 94px;
+  max-height: calc(100vh - 116px);
+  overflow-y: auto;
+  padding-right: 4px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+.recipe-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.recipe-card {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 11px;
+  cursor: pointer;
+  transition: all 0.2s var(--ease-out);
+  box-shadow: var(--shadow-xs);
+  text-align: left;
+  width: 100%;
+}
+
+.recipe-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-sm);
+  transform: translateY(-1px);
+}
+
+.recipe-card.active {
+  border-color: var(--primary);
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--primary), var(--shadow-sm);
+}
+
+.card-thumb {
+  width: 72px;
+  height: 72px;
+  border-radius: 11px;
+  object-fit: cover;
+  background: var(--surface-muted);
+  flex-shrink: 0;
+}
+
+.card-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.card-title-primary {
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--ink);
+  line-height: 1.32;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.card-title-secondary {
+  font-size: 0.83rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.recipe-card.active .card-title-primary {
+  color: var(--primary);
+}
+
+.card-meta-strip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 7px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.card-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.card-meta-item svg {
+  width: 13px;
+  height: 13px;
+}
+
+/* ==========================================================================
+   5. RIGHT WORKSPACE: NYT-COOKING EDITORIAL RECIPE DETAIL
+   ========================================================================== */
+.recipe-detail-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 34px;
+  box-shadow: var(--shadow-md);
+}
+
+/* 5A. Editorial 2-Column Hero */
+.editorial-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 32px;
+  align-items: center;
+  padding-bottom: 30px;
+  border-bottom: 1px solid var(--border);
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--primary);
+  margin-bottom: 10px;
+}
+
+.hero-jp-badge {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-weight: 600;
+  font-size: 0.78rem;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink-secondary);
+  background: var(--surface-muted);
+  padding: 2px 10px;
+  border-radius: 999px;
+}
+
+.hero-title-main {
+  font-family: 'Fraunces', 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.75rem, 2.6vw, 2.35rem);
+  font-weight: 700;
+  line-height: 1.16;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.hero-title-main.is-rtl {
+  font-family: 'Vazirmatn', sans-serif;
+  letter-spacing: 0;
+  line-height: 1.4;
+}
+
+.hero-title-sub {
+  font-size: 1.22rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  margin-top: 8px;
+}
+
+/* Hairline Spec Strip (Replaces Cluttered Pill Borders) */
+.hero-specs-bar {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  justify-content: start;
+  gap: 22px;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+
+.spec-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-right: 22px;
+  border-right: 1px solid var(--border);
+}
+
+.spec-item:last-child {
+  border-right: none;
+  padding-right: 0;
+}
+
+.spec-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+}
+
+.spec-label svg {
+  width: 13px;
+  height: 13px;
+  color: var(--primary);
+}
+
+.spec-value {
+  font-size: 0.93rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 22px;
+  flex-wrap: wrap;
+}
+
+/* Media Hero Card (16:10 Photography + Glassmorphic YouTube Overlay) */
+.hero-media-card {
+  position: relative;
+  display: block;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  aspect-ratio: 16 / 11;
+  background: var(--surface-muted);
+  box-shadow: var(--shadow-md);
+  text-decoration: none;
+  group: hero;
+}
+
+.hero-media-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s var(--ease-out);
+}
+
+.hero-media-card:hover img {
+  transform: scale(1.04);
+}
+
+.hero-media-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(24, 21, 18, 0.04) 35%, rgba(24, 21, 18, 0.62) 100%);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 16px;
+}
+
+.glass-play-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--ink);
+  padding: 8px 15px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+  transition: transform 0.2s var(--ease-out), background 0.2s ease;
+}
+
+.glass-play-dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  display: inline-grid;
+  place-items: center;
+}
+
+.hero-media-card:hover .glass-play-pill {
+  transform: translateY(-2px);
+  background: #fff;
+}
+
+/* ==========================================================================
+   5B. SECTION HEADERS
+   ========================================================================== */
+.section-block {
+  margin-top: 34px;
+}
+
+.section-header-bar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.section-title-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.section-icon-box {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: var(--surface-muted);
+  color: var(--ink);
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.section-icon-box svg {
+  width: 17px;
+  height: 17px;
+}
+
+.section-title-group h3 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.section-subtitle-rtl {
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   5C. INTERACTIVE VISUAL COOKING PROCESS STEPPER (STRIPE / LINEAR BENCHMARK)
+   ========================================================================== */
+.stepper-surface {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 22px;
+}
+
+.stepper-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.diagram-legend {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 0.77rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.dot-prep { background: var(--stage-prep); }
+.dot-mix { background: var(--stage-mix); }
+.dot-cook { background: var(--stage-cook); }
+.dot-finish { background: var(--stage-finish); }
+
+.stepper-nav-btns {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.step-nav-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.step-nav-btn:hover:not(:disabled) {
+  border-color: var(--ink);
+  background: var(--surface-muted);
+}
+
+.step-nav-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* Connected Horizontal Timeline Grid */
+.flowchart {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(185px, 1fr);
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 6px;
+  scrollbar-width: thin;
+}
+
+.flow-node {
+  scroll-snap-align: start;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 15px;
+  cursor: pointer;
+  transition: all 0.2s var(--ease-out);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 146px;
+  position: relative;
+  text-align: left;
+}
+
+.flow-node:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.flow-node.selected {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 1px var(--ink), var(--shadow-sm);
+}
+
+.node-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.node-index-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.stage-prep .node-index-pill { background: var(--stage-prep-tint); color: var(--stage-prep); }
+.stage-mix .node-index-pill { background: var(--stage-mix-tint); color: var(--stage-mix); }
+.stage-cook .node-index-pill { background: var(--stage-cook-tint); color: var(--stage-cook); }
+.stage-finish .node-index-pill { background: var(--stage-finish-tint); color: var(--stage-finish); }
+
+.flow-node.selected .node-index-pill {
+  background: var(--ink);
+  color: #fff;
+}
+
+.node-time {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.node-title-primary {
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--ink);
+  line-height: 1.32;
+}
+
+.node-title-secondary {
+  font-size: 0.83rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+  margin-top: 4px;
+}
+
+.node-heat-footer {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 12px;
+  padding-top: 9px;
+  border-top: 1px solid var(--border);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.node-heat-footer svg {
+  width: 13px;
+  height: 13px;
+  color: var(--stage-cook);
+  flex-shrink: 0;
+}
+
+/* Active Stage Detail Drawer */
+.active-step-drawer {
+  margin-top: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  box-shadow: var(--shadow-xs);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.drawer-eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--primary);
+}
+
+.drawer-body-primary {
+  font-size: 0.97rem;
+  color: var(--ink);
+  line-height: 1.6;
+}
+
+.drawer-body-secondary {
+  font-size: 0.95rem;
+  color: var(--ink-secondary);
+  padding-top: 6px;
+  border-top: 1px dashed var(--border);
+}
+
+/* ==========================================================================
+   5D. CHEF'S SECRETS / TIPS CALLOUT CARDS (TONAL, BORDERLESS)
+   ========================================================================== */
+.tips-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.tip-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tip-tag-pill {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 6px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--stage-mix);
+  background: var(--stage-mix-tint);
+  padding: 4px 11px;
+  border-radius: 999px;
+}
+
+.tip-tag-pill svg {
+  width: 13px;
+  height: 13px;
+}
+
+.tip-text-primary {
+  font-size: 0.92rem;
+  color: var(--ink);
+  line-height: 1.6;
+}
+
+.tip-text-secondary {
+  font-size: 0.9rem;
+  color: var(--ink-secondary);
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+/* ==========================================================================
+   5E. NYT-COOKING 2-COLUMN KITCHEN WORKSPACE (STICKY INGREDIENTS + STEPS)
+   ========================================================================== */
+.kitchen-workspace {
+  margin-top: 36px;
+  padding-top: 32px;
+  border-top: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: minmax(270px, 4.3fr) minmax(0, 7.7fr);
+  gap: 34px;
+  align-items: start;
+}
+
+.ingredients-sticky-col {
+  position: sticky;
+  top: 94px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 22px;
+}
+
+.ing-header-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.ing-progress-pill {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--ink-secondary);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.reset-checks-btn {
+  border: none;
+  background: transparent;
+  color: var(--primary);
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.reset-checks-btn:hover {
+  text-decoration: underline;
+}
+
+.ingredient-checklist {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ing-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 9px 8px;
+  min-height: 44px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background 0.15s ease;
+  user-select: none;
+}
+
+.ing-row:hover {
+  background: var(--surface);
+}
+
+.ing-checkbox {
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface);
+  display: inline-grid;
+  place-items: center;
+  margin-top: 2px;
+  flex-shrink: 0;
+  color: transparent;
+  transition: all 0.15s ease;
+}
+
+.ing-row.checked .ing-checkbox {
+  background: var(--stage-finish);
+  border-color: var(--stage-finish);
+  color: #fff;
+}
+
+.ing-texts {
+  flex: 1;
+  min-width: 0;
+}
+
+.ing-primary {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.45;
+}
+
+.ing-secondary {
+  font-size: 0.86rem;
+  color: var(--ink-secondary);
+  margin-top: 2px;
+}
+
+.ing-row.checked .ing-primary,
+.ing-row.checked .ing-secondary {
+  text-decoration: line-through;
+  opacity: 0.48;
+}
+
+/* Execution Steps Column */
+.instructions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.instruction-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px 22px;
+  transition: all 0.18s var(--ease-out);
+  cursor: pointer;
+}
+
+.instruction-card:hover {
+  border-color: var(--border-strong);
+}
+
+.instruction-card.active-stage {
+  border-color: var(--primary);
+  background: var(--primary-tint);
+}
+
+.instruction-card.step-done {
+  opacity: 0.58;
+  background: var(--bg);
+}
+
+.inst-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.inst-num-title {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.inst-num-badge {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.instruction-card.active-stage .inst-num-badge {
+  background: var(--primary);
+}
+
+.instruction-card.step-done .inst-num-badge {
+  background: var(--stage-finish);
+}
+
+.inst-heading {
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--ink);
+}
+
+.inst-meta-pills {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.meta-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  background: var(--surface-muted);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.instruction-card.active-stage .meta-chip {
+  background: var(--surface);
+}
+
+.meta-chip svg {
+  width: 13px;
+  height: 13px;
+}
+
+.step-complete-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink-secondary);
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: all 0.15s ease;
+}
+
+.step-complete-btn:hover {
+  border-color: var(--stage-finish);
+  color: var(--stage-finish);
+}
+
+.instruction-card.step-done .step-complete-btn {
+  background: var(--stage-finish-tint);
+  border-color: var(--stage-finish);
+  color: var(--stage-finish);
+}
+
+.inst-body-primary {
+  font-size: 0.96rem;
+  color: var(--ink);
+  line-height: 1.65;
+  padding-left: 41px;
+}
+
+.inst-body-primary.is-rtl {
+  padding-left: 0;
+}
+
+.inst-body-secondary {
+  font-size: 0.94rem;
+  color: var(--ink-secondary);
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border);
+}
+
+/* ==========================================================================
+   6. HANDS-FREE FULLSCREEN "COOK MODE" MODAL
+   ========================================================================== */
+.cook-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(24, 21, 18, 0.72);
+  backdrop-filter: blur(8px);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.cook-modal {
+  background: var(--surface);
+  width: 100%;
+  max-width: 780px;
+  border-radius: var(--radius-xl);
+  padding: 32px;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border);
+}
+
+.cook-modal-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.cook-step-counter {
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--primary);
+}
+
+.cook-modal-body {
+  padding: 28px 0;
+}
+
+.cook-modal-title {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.85rem;
+  margin-bottom: 14px;
+}
+
+.cook-modal-text {
+  font-size: 1.22rem;
+  line-height: 1.65;
+  color: var(--ink);
+}
+
+.cook-modal-fa {
+  font-size: 1.18rem;
+  color: var(--ink-secondary);
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.cook-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+
+/* ==========================================================================
+   7. FOOTER
+   ========================================================================== */
+.site-footer {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  padding: 22px 0;
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.footer-inner a {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.footer-inner a:hover {
+  color: var(--primary);
+}
+
+/* ==========================================================================
+   8. RESPONSIVE BREAKPOINTS (MOBILE & TABLET)
+   ========================================================================== */
+@media (max-width: 1120px) {
+  .header-inner {
+    grid-template-columns: 1fr auto;
+  }
+
+  .command-search {
+    grid-column: 1 / -1;
+    order: 3;
+  }
+
+  .content-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .recipe-list-panel {
+    position: static;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .recipe-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  }
+
+  .editorial-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-media-card {
+    order: -1;
+    max-height: 320px;
+  }
+
+  .kitchen-workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .ingredients-sticky-col {
+    position: static;
+  }
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  .recipe-detail-panel {
+    padding: 20px;
+  }
+
+  .hero-specs-bar {
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  .spec-item:nth-child(2) {
+    border-right: none;
+  }
+
+  .kbd-hint,
+  .yt-inline-label {
+    display: none;
+  }
+
+  .lang-btn {
+    padding: 6px 10px;
+    font-size: 0.76rem;
+  }
+}
