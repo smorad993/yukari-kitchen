@@ -59,3 +59,16 @@ cd yukari-kitchen
 When pushed to GitHub with **GitHub Pages** enabled (Settings → Pages → Deploy from `main` branch), or by dragging and dropping the folder onto **app.netlify.com/drop**, you get a permanent public `https://...` link you can open on any laptop or phone anywhere:
 
 - **Live Hosted Link:** https://smorad993.github.io/yukari-kitchen/
+
+---
+
+## Automated YouTube Recipe Importer (`import_youtube_recipes.py`)
+Want to add more of Yukari's `3,500+` YouTube videos into `recipes.js` with full **English + فارسی + 日本語** translations, HD thumbnails, and Visual Cooking Process diagrams? Run the built-in zero-dependency importer (see **[QUICKSTART.md](QUICKSTART.md)** for full macOS / Windows / Linux details):
+
+```bash
+# Import a single YouTube video URL:
+GEMINI_API_KEY="your_key" python3 import_youtube_recipes.py --url "https://www.youtube.com/watch?v=VIDEO_ID"
+
+# Search @yukariskitchen3689 by keyword and bulk-import top 5 videos:
+GEMINI_API_KEY="your_key" python3 import_youtube_recipes.py --search "エビチリ" --limit 5
+```

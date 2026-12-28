@@ -66,13 +66,45 @@ To view the running server from another laptop, iPad, or phone connected to the 
 
 ---
 
-## 5. Automatically Import More Recipes from Yukari's YouTube (`3,500+` Videos)
-The repository includes `import_youtube_recipes.py` (zero `pip` installs needed — uses Python standard library) to import any video or search batch from `@yukariskitchen3689`, download its HD thumbnail into `images/`, translate it into **English + فارسی + 日本語** with visual cooking process steps via Gemini AI, and append it straight into `recipes.js`:
+## 5. Automated YouTube Recipe Importer (`import_youtube_recipes.py`)
+To import more of Yukari's **`3,500+` YouTube videos** from `@yukariskitchen3689` at any time, use the built-in `import_youtube_recipes.py` script.
 
+### What It Does Automatically
+- Requires **zero `pip` packages** (uses only the built-in Python 3 standard library).
+- Fetches the video's Japanese title, ingredient list, and description directly from YouTube.
+- Downloads the video's high-resolution thumbnail straight into `images/<recipe-slug>.jpg`.
+- Uses **Gemini AI** (`GEMINI_API_KEY`) to translate and structure a full trilingual recipe (**English + فارسی + 日本語**), including **row-aligned ingredients**, **Visual Cooking Process stages** (`prep` / `mix` / `cook` / `finish` with time & temperature), and **Chef Yukari's Tips**.
+- Skips duplicates automatically and appends new recipes directly into `recipes.js`.
+
+### Usage Commands
+
+#### A. Import Any Single Yukari YouTube Video by URL (or 11-char Video ID)
+- **macOS / Linux:**
+  ```bash
+  GEMINI_API_KEY="your_gemini_api_key" python3 import_youtube_recipes.py --url "https://www.youtube.com/watch?v=VIDEO_ID"
+  ```
+- **Windows (PowerShell):**
+  ```powershell
+  $env:GEMINI_API_KEY="your_gemini_api_key"
+  python import_youtube_recipes.py --url "https://www.youtube.com/watch?v=VIDEO_ID"
+  ```
+
+#### B. Search `@yukariskitchen3689` by Keyword & Bulk-Import Top N Videos
 ```bash
-# Import a specific Yukari YouTube video URL:
-GEMINI_API_KEY="your_gemini_key" python3 import_youtube_recipes.py --url "https://www.youtube.com/watch?v=VIDEO_ID"
-
-# Search @yukariskitchen3689 by keyword and bulk-import the top 5 matching recipes:
-GEMINI_API_KEY="your_gemini_key" python3 import_youtube_recipes.py --search "エビチリ" --limit 5
+# Search in Japanese or English and import the top 5 matching recipes:
+GEMINI_API_KEY="your_gemini_api_key" python3 import_youtube_recipes.py --search "エビチリ" --limit 5
 ```
+
+#### C. Preview (`--dry-run`) Without Modifying `recipes.js`
+```bash
+GEMINI_API_KEY="your_gemini_api_key" python3 import_youtube_recipes.py --search "カルボナーラ" --dry-run
+```
+
+#### D. Publish Newly Imported Recipes to Your Live GitHub Pages Site
+After importing new recipes, refresh your local browser (`⌘ + Shift + R` / `Ctrl + Shift + R`) to verify them, then push to update your live website everywhere:
+```bash
+git add recipes.js images/
+git commit -m "feat: import new Yukari recipes"
+git push
+```
+*(Tip: If you run the script without `GEMINI_API_KEY`, it still works in fallback mode — creating a linked video card and downloading the HD thumbnail.)*
